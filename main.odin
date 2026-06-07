@@ -6,7 +6,7 @@ import "core:math"
 import "core:math/rand"
 import "core:strings"
 
-N :: 4
+N :: 8
 K :: 4
 c1 :: 1
 c2 :: 1
@@ -48,8 +48,17 @@ InitGraph :: proc(g : ^Graph)
     AddEdge(g, 0, 1)
     AddEdge(g, 0, 2)
     AddEdge(g, 0, 3)
+    AddEdge(g, 0, 6)
+    AddEdge(g, 0, 7)
     AddEdge(g, 1, 3)
+    AddEdge(g, 1, 5)
+    AddEdge(g, 1, 7)
+    //AddEdge(g, 1, 2)
     AddEdge(g, 2, 3)
+    AddEdge(g, 2, 4)
+    AddEdge(g, 2, 6)
+    AddEdge(g, 3, 4)
+    AddEdge(g, 3, 5)
 
     for i in 0..<len(g.nodes)
     {
@@ -157,6 +166,10 @@ main :: proc()
     positions[1] = rl.Vector2{1280 / 2.0 - 200, 720 / 2.0}
     positions[2] = rl.Vector2{1280 / 2.0 + 200, 720 / 2.0}
     positions[3] = rl.Vector2{1280 / 2.0, 720 / 2.0 + 200}
+    positions[4] = rl.Vector2{1280 / 2.0 + 200, 720 / 2.0 + 200}
+    positions[5] = rl.Vector2{1280 / 2.0 - 200, 720 / 2.0 + 200}
+    positions[6] = rl.Vector2{1280 / 2.0 + 200, 720 / 2.0 - 200}
+    positions[7] = rl.Vector2{1280 / 2.0 - 200, 720 / 2.0 - 200}
 
     positions2 : [N]rl.Vector2
     positions2[0] = rl.Vector2{1280 / 2.0 - 500, 720 / 2.0 - 150}
